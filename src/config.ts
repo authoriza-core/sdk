@@ -3,6 +3,7 @@ import { LocalStorageSessionStorage } from './storage/sessionStorage.js';
 import type { AuthorizaConfig, SessionStorage } from './types.js';
 
 export const DEFAULT_ISSUER = 'https://oidc.authoriza.ru/oidc';
+export const DEFAULT_UI_URL = 'https://authoriza.ru';
 
 /** Scopes that are mandatory for the SDK to function. `openid` is required for OIDC. */
 export const REQUIRED_SCOPES = ['openid'] as const;
@@ -18,6 +19,7 @@ export interface NormalizedConfig {
   clientId: string;
   redirectUri: string;
   issuer: string;
+  uiUrl: string;
   scopes: string[];
   sessionStorage: SessionStorage;
   onError?: (error: AuthorizaError) => void;
@@ -61,6 +63,15 @@ export function normalizeConfig(config: AuthorizaConfig): NormalizedConfig {
   }
   const issuer = configuredIssuer.replace(/\/+$/, '');
 
+  const configuredUiUrl = config.uiUrl ?? DEFAULT_UI_URL;
+  if (typeof configuredUiUrl !== 'string' || configuredUiUrl.trim().length === 0) {
+    fail('uiUrl must be a non-empty string');
+  }
+  if (!isValidHttpUrl(configuredUiUrl)) {
+    fail('uiUrl must be a valid http(s) URL');
+  }
+  const uiUrl = configuredUiUrl.replace(/\/+$/, '');
+
   let configuredScopes: string[] | undefined;
   if (config.scope !== undefined) {
     if (
@@ -96,6 +107,7 @@ export function normalizeConfig(config: AuthorizaConfig): NormalizedConfig {
     clientId,
     redirectUri,
     issuer,
+    uiUrl,
     scopes,
     sessionStorage,
     onError: config.onError,

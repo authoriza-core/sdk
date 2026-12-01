@@ -51,6 +51,12 @@ export interface LoginOptions {
   redirectAfterLoginTo?: string;
 }
 
+/** Options for opening the user profile page. */
+export interface OpenProfileOptions {
+  /** Open the profile in a new browser tab instead of the current page. */
+  target?: 'blank';
+}
+
 export interface AuthorizaConfig {
   /** Required OIDC client identifier. */
   clientId: string;
@@ -58,6 +64,8 @@ export interface AuthorizaConfig {
   redirectUri: string;
   /** Optional issuer URL; defaults to the Authoriza production issuer. */
   issuer?: string;
+  /** Optional user interface base URL; defaults to https://authoriza.ru. */
+  uiUrl?: string;
   /** Optional OIDC scopes. When omitted, the SDK uses its default scope set. */
   scope?: string[];
   /** Optional custom session storage implementation. */
@@ -75,6 +83,8 @@ export interface AuthorizaConfig {
 export interface Authoriza {
   login(options?: LoginOptions): Promise<void>;
   logout(): Promise<void>;
+  getProfileUrl(): string;
+  openProfile(options?: OpenProfileOptions): void;
   getUser(): Promise<User | null>;
   getAccessToken(): Promise<string>;
   getAuthState(): AuthState;

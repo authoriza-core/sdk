@@ -6,6 +6,7 @@ export type {
   AuthorizaConfig,
   AuthState,
   LoginOptions,
+  OpenProfileOptions,
   Session,
   SessionStorage,
   User,

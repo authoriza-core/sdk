@@ -59,6 +59,9 @@ interface AuthorizaConfig {
   /** URL OIDC-сервера.
    *  По умолчанию — production Авторизы: https://oidc.authoriza.ru/oidc */
   issuer?: string;
+  /** Базовый URL пользовательского интерфейса.
+   *  По умолчанию — https://authoriza.ru; личный кабинет доступен по /profile. */
+  uiUrl?: string;
   /** Массив scopes. `openid` добавляется автоматически.
    *  По умолчанию — ['openid', 'profile', 'email', 'offline_access'] */
   scope?: string[];
@@ -95,6 +98,25 @@ await auth.login({ redirectAfterLoginTo: '/dashboard' });
 
 ```ts
 await auth.logout();
+```
+
+### `auth.getProfileUrl()` и `auth.openProfile(options?)`
+
+`getProfileUrl()` возвращает ссылку на личный кабинет пользователя. По умолчанию это
+`https://authoriza.ru/profile`; базовый адрес можно изменить через `uiUrl` в конфигурации.
+`openProfile()` перенаправляет текущую страницу, а `{ target: 'blank' }` открывает кабинет
+в новой вкладке.
+
+```ts
+const profileUrl = auth.getProfileUrl();
+auth.openProfile(); // переход в текущей вкладке
+auth.openProfile({ target: 'blank' }); // новая вкладка
+
+// Для собственного управления поведением:
+window.location.assign(profileUrl);
+
+// Альтернатива для SPA: изменить URL без полной перезагрузки страницы.
+history.pushState({}, '', new URL(profileUrl).pathname);
 ```
 
 ### `auth.getUser()`

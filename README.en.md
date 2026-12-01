@@ -57,6 +57,9 @@ interface AuthorizaConfig {
   /** OIDC server URL.
    *  Defaults to the Authoriza production server: https://oidc.authoriza.ru/oidc */
   issuer?: string;
+  /** User interface base URL.
+   *  Defaults to https://authoriza.ru; the profile page is at /profile. */
+  uiUrl?: string;
   /** Array of scopes. `openid` is added automatically.
    *  Defaults to ['openid', 'profile', 'email', 'offline_access'] */
   scope?: string[];
@@ -92,6 +95,24 @@ Clears the local session. Does not redirect to Authoriza.
 
 ```ts
 await auth.logout();
+```
+
+### `auth.getProfileUrl()` and `auth.openProfile(options?)`
+
+`getProfileUrl()` returns the user's profile URL. By default this is
+`https://authoriza.ru/profile`; configure the base URL with `uiUrl`.
+`openProfile()` navigates the current page; `{ target: 'blank' }` opens the profile in a new tab.
+
+```ts
+const profileUrl = auth.getProfileUrl();
+auth.openProfile(); // current tab
+auth.openProfile({ target: 'blank' }); // new tab
+
+// For custom navigation behavior:
+window.location.assign(profileUrl);
+
+// SPA alternative: update the URL without a full page reload.
+history.pushState({}, '', new URL(profileUrl).pathname);
 ```
 
 ### `auth.getUser()`

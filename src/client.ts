@@ -10,7 +10,14 @@ import { parseTokenResponse, tokenRequest } from './oidc/token.js';
 import { AuthFlowStorage } from './storage/flowStorage.js';
 import type { AuthFlow } from './storage/flowStorage.js';
 import { CrossTabSync } from './sync.js';
-import type { AuthState, AuthorizaConfig, LoginOptions, Session, User } from './types.js';
+import type {
+  AuthState,
+  AuthorizaConfig,
+  LoginOptions,
+  OpenProfileOptions,
+  Session,
+  User,
+} from './types.js';
 import { createPkcePair, randomBase64Url, sha256Base64Url } from './utils/crypto.js';
 import { clearCallbackParams, isCallbackUrl, isValidRelativePath, navigate } from './utils/url.js';
 
@@ -213,6 +220,22 @@ export class AuthorizaClient {
       this.sync.post();
       this.emitState();
     }
+  }
+
+  getProfileUrl(): string {
+    return `${this.config.uiUrl}/profile`;
+  }
+
+  openProfile(options?: OpenProfileOptions): void {
+    const url = this.getProfileUrl();
+    if (options?.target === 'blank') {
+      if (typeof window === 'undefined' || typeof window.open !== 'function') {
+        throw new Error('Browser navigation is not available in this environment');
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    navigate(url);
   }
 
   async getUser(): Promise<User | null> {

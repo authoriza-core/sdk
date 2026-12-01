@@ -29,6 +29,12 @@ describe('createAuthoriza configuration', () => {
     ).toThrowError(expect.objectContaining({ code: 'INVALID_CONFIG' }));
   });
 
+  it('throws INVALID_CONFIG when uiUrl is invalid', () => {
+    expect(() =>
+      createAuthoriza({ clientId: 'a', redirectUri: 'https://app.example.com/cb', uiUrl: 'nope' }),
+    ).toThrowError(expect.objectContaining({ code: 'INVALID_CONFIG' }));
+  });
+
   it('throws INVALID_CONFIG when scope is not an array of strings', () => {
     expect(() =>
       createAuthoriza({
