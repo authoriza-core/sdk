@@ -1,6 +1,6 @@
 {
   "name": "@authoriza/sdk",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "SDK for integrating Authoriza authentication",
   "license": "MIT",
   "repository": {

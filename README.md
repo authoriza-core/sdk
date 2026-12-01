@@ -114,9 +114,6 @@ auth.openProfile({ target: 'blank' }); // новая вкладка
 
 // Для собственного управления поведением:
 window.location.assign(profileUrl);
-
-// Альтернатива для SPA: изменить URL без полной перезагрузки страницы.
-history.pushState({}, '', new URL(profileUrl).pathname);
 ```
 
 ### `auth.getUser()`

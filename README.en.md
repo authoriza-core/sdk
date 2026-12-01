@@ -110,9 +110,6 @@ auth.openProfile({ target: 'blank' }); // new tab
 
 // For custom navigation behavior:
 window.location.assign(profileUrl);
-
-// SPA alternative: update the URL without a full page reload.
-history.pushState({}, '', new URL(profileUrl).pathname);
 ```
 
 ### `auth.getUser()`
