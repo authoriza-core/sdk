@@ -1,6 +1,6 @@
 {
   "name": "@authoriza/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SDK for integrating Authoriza authentication",
   "license": "MIT",
   "repository": {
@@ -36,7 +36,8 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build && pnpm test"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
