@@ -1,6 +1,6 @@
 {
   "name": "@authoriza/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "SDK for integrating Authoriza authentication",
   "license": "MIT",
   "repository": {
@@ -48,6 +48,7 @@
     "tsup": "^8.3.0",
     "typescript": "^5.6.2",
     "typescript-eslint": "^8.8.0",
-    "vitest": "^2.1.1"
+    "vite": "^8.4.0",
+    "vitest": "5.1.2"
   }
 }
